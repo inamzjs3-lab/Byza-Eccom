@@ -11,6 +11,7 @@ namespace Byza.Models.RequestModel
         public string Password { get; set; }
         [Required(ErrorMessage = "The User Role field is required.")]
         public string UserRole { get; set; }
+        
 
     }
 }

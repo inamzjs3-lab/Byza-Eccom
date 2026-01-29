@@ -1,0 +1,61 @@
+﻿@using ServiceLayer.ServiceModels
+@model List<ProductResponceModel>
+
+<h2 class="mb-3">Admin Dashboard</h2>
+
+<table class="table table-bordered table-hover align-middle text-center">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Image</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.ProductName</td>
+                <td>₹ @item.Price</td>
+                <td>@item.StockQuantity</td>
+
+                <td>
+                    <img src="data:image/png;base64,@item.ProductImage"
+                         style="width:60px; height:60px; object-fit:cover; border-radius:8px;" />
+                </td>
+
+                <td>
+                    <button class="btn btn-success btn-sm btn-approve" data-id="@item.Id">
+                        ✔ Approve
+                    </button>
+
+                    <button class="btn btn-danger btn-sm btn-deny ms-1" data-id="@item.Id">
+                        ✖ Deny
+                    </button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+
+        $('.btn-approve').click(function () {
+            // let id = $(this).data('id');
+            return confirm("Approve product ID? ");
+        });
+
+        $('.btn-deny').click(function () {
+            // let id = $(this).data('id');
+            return confirm("Deny product ID?");
+        });
+
+    });
+</script>

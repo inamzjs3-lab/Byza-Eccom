@@ -16,6 +16,7 @@ namespace EntityLayer
         public byte[] ProductImage { get; set; } 
         [Required]
         public bool IsApproved { get; set; }
+        public int SellerId { get; set; }
 
     }
 }

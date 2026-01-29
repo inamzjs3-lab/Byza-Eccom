@@ -13,7 +13,7 @@ namespace ServiceLayer.Services
             _repository = repository;
         }
 
-        public async Task<int> AddProductAsync(ProductRequestModel model)
+        public async Task<int> AddProductAsync(ProductRequestModel model,int sellerId)
         {
             var _entity = new Products()
             {
@@ -22,7 +22,8 @@ namespace ServiceLayer.Services
                 ProductName = model.ProductName,
                 StockQuantity = model.StockQuantity,
                 IsApproved = model.IsApproved,
-                ProductImage = Convert.FromBase64String(model.ProductImage)
+                ProductImage = Convert.FromBase64String(model.ProductImage),
+                SellerId = sellerId
             };
             var result = await _repository.AddAsync(_entity);
             return result;
@@ -75,9 +76,7 @@ namespace ServiceLayer.Services
                         ProductName = item.ProductName,
                         StockQuantity = item.StockQuantity,
                         IsApproved = item.IsApproved,
-                        ProductImage = Convert.ToBase64String(item.ProductImage),
-
-
+                        ProductImage = Convert.ToBase64String(item.ProductImage)
                     };
                     productsRm.Add(productM);
                 }

@@ -10,5 +10,7 @@ namespace DataAccessLayer.Contracts
     public interface ISellerRepository:IDataRepository<Seller>
     {
         Task<int> RegisterSellerAsync(Seller entity);
+        Task<List<Products>> GetProductsBySellerIdAsync(int sellerId);
+        Task<Seller?> GetSellerByUserId(int id);
     }
 }

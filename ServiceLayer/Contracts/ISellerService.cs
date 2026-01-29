@@ -10,5 +10,6 @@ namespace ServiceLayer.Contracts
     public interface ISellerService
     {
         Task<bool> SignupSeller(SignupRequestServiceModel model);
+        Task<List<ProductResponceModel>> GetProductSellerResponce(int sellerId);
     }
 }

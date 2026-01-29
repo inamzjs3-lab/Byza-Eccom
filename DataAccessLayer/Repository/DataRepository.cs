@@ -29,9 +29,9 @@ namespace DataAccessLayer.Repository
                 }
                 throw new Exception("Entity doesn't have Id Property.");
             }
-            catch(Exception ex) 
+            catch 
             {
-                throw new Exception(ex.Message);
+                throw;
             }
         }
 
@@ -57,6 +57,7 @@ namespace DataAccessLayer.Repository
         public async Task<IEnumerable<T>> GetAllAsync(int page, int pageSize, string search, string orderBy)
         {
             return await _dbSet.ToListAsync();
+           
         }
 
         public async Task<T?> GetByIdAsync(int id)

@@ -1,4 +1,5 @@
 ﻿using DataAccessLayer.Contracts;
+using DataAccessLayer.Repository;
 using EntityLayer;
 using ServiceLayer.Contracts;
 using ServiceLayer.ServiceModels;
@@ -19,6 +20,22 @@ namespace ServiceLayer.Services
             _sellerRepository = sellerRepository ;
             _userRepo = userRepo;
         }
+
+        public async Task<List<ProductResponceModel>> GetProductSellerResponce(int SellerId)
+        {
+            var products = await _sellerRepository.GetProductsBySellerIdAsync(SellerId);
+
+            return products.Select(p => new ProductResponceModel
+            {
+                Id = p.Id,
+                ProductName = p.ProductName,
+                Price = p.Price,
+                StockQuantity = p.StockQuantity,
+                Description = p.ProductDescription,
+                ProductImage = Convert.ToBase64String(p.ProductImage),
+            }).ToList();
+        }
+
         public async Task<bool> SignupSeller(SignupRequestServiceModel model)
         {
             var userEntity = new User

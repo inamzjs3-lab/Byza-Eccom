@@ -2,15 +2,18 @@
 using EntityLayer;
 using ServiceLayer.Contracts;
 using ServiceLayer.ServiceModels;
+using System.Net.WebSockets;
 
 namespace ServiceLayer.Services
 {
     public class UserService : IUserService
     {
         private readonly IUserRepository _userRepository;
-        public UserService(IUserRepository _userRepository)
+        private readonly ISellerRepository sellerRepository;
+        public UserService(IUserRepository userRepository, ISellerRepository sellerRepository)
         {
-            this._userRepository = _userRepository;
+            _userRepository = userRepository;
+            this.sellerRepository = sellerRepository;
         }
         public async Task<int> AddUserAsync(UserRequestServiceModel userRequestModel)
         {
@@ -75,12 +78,14 @@ namespace ServiceLayer.Services
             {
                 return null;
             }
+            var seller = await sellerRepository.GetSellerByUserId(user.Id);
             return new UserResponseServiceModel()
             {
                  UserRole = user?.UserRole ?? string.Empty,
                  Email = user?.Email ?? string.Empty,
                  Mobile = user?.Mobile ?? string.Empty,
-                 Password = user?.PasswordHash ?? string.Empty
+                 Password = user?.PasswordHash ?? string.Empty,
+                 SellerId = seller != null ? seller.Id : 0
             };
         }
 
